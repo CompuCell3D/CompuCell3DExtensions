@@ -1,5 +1,8 @@
 %module MaBoSSCC3DPy
 
+// Keep the native Windows DLL annotation out of SWIG's C++ parser.
+#define MABOSS_ENGINE_API
+
 %{
     #define SWIG_FILE_WITH_INIT
 
@@ -125,6 +128,20 @@ public:
 %ignore runconfig_setNetwork;
 %ignore RC_set_file;
 %ignore RC_set_expr;
+
+// Internal MaBoSS controls are not part of the CC3D Python API.  Excluding
+// them avoids direct references to engine globals/private static storage from
+// the SWIG DLL on Windows.
+%ignore MaBoSS_quiet;
+%ignore backward_istate;
+%ignore dont_shrink_logical_expressions;
+%ignore Node::setOverride;
+%ignore Node::setAugment;
+%ignore Node::isOverride;
+%ignore Node::isAugment;
+%ignore Network::getMaxNodeSize;
+%ignore RandomGenerator::resetGeneratedNumberCount;
+%ignore RandomGenerator::getGeneratedNumberCount;
 
 // Generics
 %pythoncode %{

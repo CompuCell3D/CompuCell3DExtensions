@@ -57,7 +57,7 @@
 extern FILE* CTBNDLin;
 extern void CTBNDL_scan_expression(const char *);
 extern int CTBNDLparse();
-extern void CTBNDLlex_destroy();
+extern int CTBNDLlex_destroy();
 const bool backward_istate = getenv("MABOSS_BACKWARD_ISTATE") != NULL;
 bool MaBoSS_quiet = false;
 

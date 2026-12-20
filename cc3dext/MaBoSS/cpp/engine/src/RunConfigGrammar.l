@@ -50,6 +50,12 @@
 */
 
 #include <math.h>
+#if defined(_WIN32)
+#include <io.h>
+#define YY_NO_UNISTD_H
+#define isatty _isatty
+#define fileno _fileno
+#endif
 
 //static char *yytokstr();
 static unsigned int input_lineno = 1;

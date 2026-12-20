@@ -79,7 +79,6 @@
 #include <assert.h>
 #include <sstream>
 #include <iostream>
-#include <strings.h>
 #include <string.h>
 #ifdef USE_BOOST_BITSET
 #include <boost/dynamic_bitset.hpp>
@@ -95,7 +94,7 @@ const std::string LOGICAL_OR_SYMBOL = " | ";
 const std::string LOGICAL_NOT_SYMBOL = "!";
 const std::string LOGICAL_XOR_SYMBOL = " ^ ";
 
-extern bool MaBoSS_quiet;
+MABOSS_ENGINE_API extern bool MaBoSS_quiet;
 
 class Expression;
 class NotLogicalExpression;
@@ -1718,9 +1717,9 @@ private:
   }
 };
 
-extern const bool backward_istate;
+MABOSS_ENGINE_API extern const bool backward_istate;
 
-extern bool dont_shrink_logical_expressions;
+MABOSS_ENGINE_API extern bool dont_shrink_logical_expressions;
 extern int setConfigVariables(Network* network, const std::string& prog, const std::string& runvar);
 extern int setConfigVariables(Network* network, const std::string& prog, std::vector<std::string>& runvar_v);
 

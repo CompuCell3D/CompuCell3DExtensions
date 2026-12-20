@@ -9,6 +9,9 @@ include_directories(engine/src)
 
 set(CC3DMaBoSS_SRCS
     CC3DMaBoSS.cpp
+    # The random-generator counter is referenced by inline generator methods
+    # included in this DLL as well as by the engine DLL.
+    engine/src/RandomGenerator.cc
 )
 set(CC3DMaBoSS_HDRS
     CC3DMaBoSS.h
@@ -22,6 +25,7 @@ set(CC3DMaBoSS_HDRS
 set(target_name cc3deMaBoSS)
 
 add_library(${target_name} SHARED ${CC3DMaBoSS_SRCS})
+target_compile_definitions(${target_name} PRIVATE MaBoSSCC3DShared_EXPORTS SWIGPYTHON)
 target_include_directories(${target_name} PRIVATE 
     ${CMAKE_CURRENT_SOURCE_DIR}
 )

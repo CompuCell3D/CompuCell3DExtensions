@@ -3,7 +3,7 @@
 # conda build -c conda-forge --python=3.7 .
 package:
   name: cc3dext_maboss
-  version: 0.3.0
+  version: 0.3.2
 
 about:
   home: https://compucell3d.org
@@ -21,19 +21,18 @@ source:
   path: ../../
 
 build:
-  number: 1
+  number: 0
 
 requirements:
   host:
     - python {{ python }}
-    - m2w64-gcc-libs-core # [win]
-    - m2w64-libwinpthread-git # [win]
-    - m2w64-dlfcn # [win]
+    - numpy 2.5.*
   
   build:
     - python {{ python }}
 #    - cmake >=3.18.0
     - cmake =3.25.2
+    - ninja
 #    - swig >4
     - swig =4.1.1
     - bison # [unix]
@@ -45,9 +44,7 @@ requirements:
   
   run:
     - python {{ python }}
-    - m2w64-gcc-libs-core # [win]
-    - m2w64-libwinpthread-git # [win]
-    - m2w64-dlfcn # [win]
+    - numpy >=2.5,<3
 
 test:
   imports:

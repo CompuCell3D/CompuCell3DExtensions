@@ -50,7 +50,7 @@
 #include "MetaEngine.h"
 #include "Probe.h"
 #include "Utils.h"
-#ifndef WINDOWS
+#if !defined(_WIN32)
   #include <dlfcn.h>
 #else
   #include <windows.h>
@@ -68,14 +68,14 @@ void MetaEngine::loadUserFuncs(const char* module)
 {
   init();
 
-#ifndef WINDOWS
+#if !defined(_WIN32)
   void* dl = dlopen(module, RTLD_LAZY);
 #else
-  void* dl = LoadLibrary(module);
+  HMODULE dl = LoadLibraryA(module);
 #endif
 
   if (NULL == dl) {
-#ifndef WINDOWS    
+#if !defined(_WIN32)
     std::cerr << dlerror() << std::endl;
 #else
     std::cerr << GetLastError() << std::endl;
@@ -83,7 +83,7 @@ void MetaEngine::loadUserFuncs(const char* module)
     exit(1);
   }
 
-#ifndef WINDOWS
+#if !defined(_WIN32)
   void* sym = dlsym(dl, MABOSS_USER_FUNC_INIT);
 #else
   typedef void (__cdecl *MYPROC)(std::map<std::string, Function*>*);

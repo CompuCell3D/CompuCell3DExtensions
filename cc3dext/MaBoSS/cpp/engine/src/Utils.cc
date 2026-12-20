@@ -48,7 +48,8 @@
 
 #include "Utils.h"
 #include "MaBEstEngine.h"
-#include <sys/stat.h>
+#include <fstream>
+#include <iterator>
 
 const std::string NL_PATTERN = "@--NL--@";
 unsigned int ConfigOpt::runconfig_file_cnt = 0;
@@ -65,41 +66,12 @@ int checkArgMissing(const char* prog, const char* opt, int nn, int argc)
 
 int fileGetContents(const std::string& file, std::string& contents)
 {
-  int fd = open(file.c_str(), O_RDONLY);
-  if (fd < 0) {
+  std::ifstream input(file.c_str(), std::ios::in | std::ios::binary);
+  if (!input) {
     std::cerr << "cannot open file " + file + " for reading" << std::endl;
     return 1;
   }
-  struct stat st;
-  if (fstat(fd, &st) < 0) {
-    std::cerr << "cannot stat file " + file + "" << std::endl;
-    return 1;
-  }
-
-  size_t size = st.st_size;
-  char* buffer = new char[size+1];
-  buffer[size] = 0;
-
-  size_t size_read = 0;
-  for (;;) {
-    ssize_t rsize = read(fd, buffer+size_read, size-size_read);
-    if (rsize <= 0) {
-      perror("read");
-      return 1;
-    }
-    size_read += rsize;
-    if (size_read == size) {
-      break;
-    }
-    if (size_read > size) {
-      perror("read");
-      return 1;
-    }
-  }
-  close(fd);
-
-  contents = buffer;
-  delete [] buffer;
+  contents.assign(std::istreambuf_iterator<char>(input), std::istreambuf_iterator<char>());
   return 0;
 }
 

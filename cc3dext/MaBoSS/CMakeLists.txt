@@ -17,7 +17,7 @@ endif()
 
 find_package(Python3 COMPONENTS Interpreter Development REQUIRED)
 
-if(MINGW)
+if(WIN32)
     set(EXT_INSTALL_LIBDIR "${CMAKE_INSTALL_PREFIX}/bin")
 else()
     set(EXT_INSTALL_LIBDIR "${CMAKE_INSTALL_PREFIX}/lib")

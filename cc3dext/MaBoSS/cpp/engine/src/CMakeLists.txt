@@ -22,6 +22,7 @@ SET(MaBoSS_SRCS
     MetaEngine.cc 
     ProbaDist.cc 
     ProbTrajDisplayer.cc 
+    RandomGenerator.cc
     RunConfig.cc 
     RunConfigGrammar.cc 
     StatDistDisplayer.cc 
@@ -120,7 +121,9 @@ file(COPY "${CMAKE_BINARY_DIR}/RunConfigGrammar.tab.c" DESTINATION ${CMAKE_CURRE
 set(target_name cc3deMaBoSSeng)
 
 add_library(${target_name} SHARED ${MaBoSS_SRCS})
+set_target_properties(${target_name} PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS TRUE)
 target_link_libraries(${target_name} ${MaBoSS_LIBS_IMPORTED})
+target_compile_definitions(${target_name} PRIVATE MABOSS_ENGINE_BUILD)
 if(MINGW)
     target_include_directories(${target_name} PUBLIC
         ../extern

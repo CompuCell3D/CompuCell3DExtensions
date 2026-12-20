@@ -28,11 +28,29 @@
 #define STATE_MAP std::unordered_map
 #define HASH_STRUCT hash
 
+#if defined(SWIG) || defined(SWIGPYTHON)
+#define MABOSS_ENGINE_API
+#elif defined(_WIN32)
+#if defined(MABOSS_ENGINE_BUILD)
+#define MABOSS_ENGINE_API __declspec(dllexport)
+#else
+#define MABOSS_ENGINE_API __declspec(dllimport)
+#endif
+#else
+#define MABOSS_ENGINE_API
+#endif
+
 #ifndef MAXNODES
 #define MAXNODES 64
 #endif
 
 #if defined(_WIN32)
+
+#include <string.h>
+
+#ifndef strcasecmp
+#define strcasecmp _stricmp
+#endif
 
 #ifndef _SC_CLK_TCK
 #define _SC_CLK_TCK 2

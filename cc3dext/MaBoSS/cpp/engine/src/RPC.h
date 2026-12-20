@@ -49,6 +49,18 @@
 #ifndef _RPC_H_
 #define _RPC_H_
 
+#if defined(_WIN32)
+#include <BaseTsd.h>
+typedef SSIZE_T ssize_t;
+
+struct rpc_sockaddr_in {
+  unsigned char data[32];
+};
+
+struct rpc_sockaddr_un {
+  unsigned char data[128];
+};
+#else
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <fcntl.h>
@@ -60,6 +72,7 @@
 #include <sys/stat.h>
 #include <errno.h>
 #include <unistd.h>
+#endif
 #include <stdlib.h>
 #include <fcntl.h>
 #include <string.h>
@@ -77,11 +90,19 @@ struct rpc_PortHandle {
   union {
     struct {
       int sockin_fd;
+      #if defined(_WIN32)
+      struct rpc_sockaddr_in sock_in_name;
+      #else
       struct sockaddr_in sock_in_name;
+      #endif
     } in;
     struct {
       int sockun_fd;
+      #if defined(_WIN32)
+      struct rpc_sockaddr_un sock_un_name;
+      #else
       struct sockaddr_un sock_un_name;
+      #endif
     } un;
   } u;
 };

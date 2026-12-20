@@ -53,7 +53,7 @@
 #include "MaBEstEngine.h"
 #include "FinalStateSimulationEngine.h"
 
-extern void RClex_destroy();
+extern int RClex_destroy();
 
 RunConfig::RunConfig()
 {

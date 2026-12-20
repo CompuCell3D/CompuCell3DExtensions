@@ -51,12 +51,13 @@
 #include <stdlib.h>
 #include <math.h>
 #include <iomanip>
-#ifndef WINDOWS
+#if !defined(_WIN32)
   #include <dlfcn.h>
 #else
   #include <windows.h>
 #endif
 #include <iostream>
+#include <thread>
 
 const std::string EnsembleEngine::VERSION = "1.2.0";
 
@@ -515,7 +516,8 @@ void EnsembleEngine::runThread(Cumulator* cumulator, unsigned int start_count_th
 
 void EnsembleEngine::run(std::ostream* output_traj)
 {
-  pthread_t* tid = new pthread_t[thread_count];
+  std::vector<std::thread> tid;
+  tid.reserve(thread_count);
   RandomGeneratorFactory* randgen_factory = runconfig->getRandomGeneratorFactory();
   int seed = runconfig->getSeedPseudoRandom();
   unsigned int start_sample_count = 0;
@@ -524,13 +526,15 @@ void EnsembleEngine::run(std::ostream* output_traj)
     STATE_MAP<NetworkState_Impl, unsigned int>* fixpoint_map = new STATE_MAP<NetworkState_Impl, unsigned int>();
     fixpoint_map_v.push_back(fixpoint_map);
     EnsembleArgWrapper* warg = new EnsembleArgWrapper(this, start_sample_count, cumulator_v[nn]->getSampleCount(), cumulator_v[nn], simulation_indices_v[nn], cumulator_models_v[nn], fixpoints_models_v[nn], randgen_factory, seed, fixpoint_map, output_traj);
-    pthread_create(&tid[nn], NULL, EnsembleEngine::threadWrapper, warg);
+    tid.emplace_back([warg]() {
+      EnsembleEngine::threadWrapper(warg);
+    });
     arg_wrapper_v.push_back(warg);
 
     start_sample_count += cumulator_v[nn]->getSampleCount();
   }
   for (unsigned int nn = 0; nn < thread_count; ++nn) {
-    pthread_join(tid[nn], NULL);
+    tid[nn].join();
   }
   probe.stop();
   elapsed_core_runtime = probe.elapsed_msecs();
@@ -540,7 +544,6 @@ void EnsembleEngine::run(std::ostream* output_traj)
   probe.stop();
   elapsed_epilogue_runtime = probe.elapsed_msecs();
   user_epilogue_runtime = probe.user_msecs();
-  delete [] tid;
 }  
 
 STATE_MAP<NetworkState_Impl, unsigned int>* MetaEngine::mergeFixpointMaps()

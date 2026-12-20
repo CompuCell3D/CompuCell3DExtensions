@@ -54,6 +54,7 @@
 #include <math.h>
 #include <iomanip>
 #include <iostream>
+#include <thread>
 
 const std::string FinalStateSimulationEngine::VERSION = "1.0.0";
 
@@ -260,7 +261,8 @@ void FinalStateSimulationEngine::runThread(unsigned int start_count_thread, unsi
 
 void FinalStateSimulationEngine::run(std::ostream* output_traj)
 {
-  pthread_t* tid = new pthread_t[thread_count];
+  std::vector<std::thread> tid;
+  tid.reserve(thread_count);
   RandomGeneratorFactory* randgen_factory = runconfig->getRandomGeneratorFactory();
   int seed = runconfig->getSeedPseudoRandom();
   unsigned int start_sample_count = 0;
@@ -269,16 +271,17 @@ void FinalStateSimulationEngine::run(std::ostream* output_traj)
     STATE_MAP<NetworkState_Impl, unsigned int>* final_states_map = new STATE_MAP<NetworkState_Impl, unsigned int>();
     final_states_map_v.push_back(final_states_map);
     FinalStateArgWrapper* warg = new FinalStateArgWrapper(this, start_sample_count, sample_count_per_thread[nn], randgen_factory, seed, final_states_map, output_traj);
-    pthread_create(&tid[nn], NULL, FinalStateSimulationEngine::threadWrapper, warg);
+    tid.emplace_back([warg]() {
+      FinalStateSimulationEngine::threadWrapper(warg);
+    });
     arg_wrapper_v.push_back(warg);
 
     start_sample_count += sample_count_per_thread[nn];
   }
   for (unsigned int nn = 0; nn < thread_count; ++nn) {
-    pthread_join(tid[nn], NULL);
+    tid[nn].join();
   }
   epilogue();
-  delete [] tid;
 }  
 
 STATE_MAP<NetworkState_Impl, unsigned int>* FinalStateSimulationEngine::mergeFinalStateMaps()

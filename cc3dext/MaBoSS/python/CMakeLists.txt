@@ -21,7 +21,8 @@ SET(MaBoSSCC3D_LIBS
 )
 
 set_source_files_properties(MaBoSSCC3D.i PROPERTIES CPLUSPLUS ON)
-SWIG_ADD_LIBRARY(MaBoSSCC3DPy LANGUAGE python SOURCES MaBoSSCC3D.i)
+SWIG_ADD_LIBRARY(MaBoSSCC3DPy LANGUAGE python SOURCES MaBoSSCC3D.i PythonBridgeStatics.cc)
+set_source_files_properties(PythonBridgeStatics.cc PROPERTIES COMPILE_DEFINITIONS MABOSS_ENGINE_BUILD)
 target_include_directories(MaBoSSCC3DPy PUBLIC
     ${Python3_INCLUDE_DIRS}
     $<BUILD_INTERFACE:${EXT_ROOT_DIR}/cpp>

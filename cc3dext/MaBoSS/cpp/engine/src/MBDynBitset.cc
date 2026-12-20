@@ -3,8 +3,10 @@
 #include <iostream>
 #include <vector>
 #include <bitset>
+#if !defined(_WIN32)
 #include <unistd.h>
 #include <sys/types.h>
+#endif
 #include <assert.h>
 
 //#include <sys/syscall.h>
@@ -21,7 +23,7 @@ size_t MBDynBitset::alloc_cnt = 0;
 size_t MBDynBitset::del_cnt = 0;
 #endif
 
-#ifdef USE_DYNAMIC_BITSET_STD_ALLOC
+#if defined(USE_DYNAMIC_BITSET_STD_ALLOC) || defined(_WIN32)
 typedef uint8_t refcnt_t;
 const size_t refcnt_size = sizeof(refcnt_t);
 

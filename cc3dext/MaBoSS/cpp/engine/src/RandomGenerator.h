@@ -57,7 +57,9 @@
 #include <assert.h>
 #include <fcntl.h>
 #include <stdio.h>
+#if !defined(_WIN32)
 #include <unistd.h>
+#endif
 #include <stdlib.h>
 #include <string.h>
 #include <string>
@@ -66,7 +68,7 @@
 #include <exception>
 #include "maboss-config.h"
 
-class RandomGenerator {
+class MABOSS_ENGINE_API RandomGenerator {
 
   static size_t generated_number_count;
 
@@ -92,12 +94,20 @@ class RandomGenerator {
 };
 
 class PhysicalRandomGenerator : public RandomGenerator {
+#if defined(_WIN32)
+  std::random_device random_device;
+#else
   int fd;
+#endif
 
  public:
   PhysicalRandomGenerator() {
+#if defined(_WIN32)
+    // std::random_device uses the native Windows random source under MSVC.
+#else
     fd = open("/dev/urandom", O_RDONLY);
     assert(fd >= 0);
+#endif
   }
 
   bool isPseudoRandom() const {
@@ -113,6 +123,9 @@ class PhysicalRandomGenerator : public RandomGenerator {
 #ifdef USE_DUMMY_RANDOM
     return ~0U/2;
 #endif
+#if defined(_WIN32)
+    return random_device();
+#else
     unsigned int result;
     // When compiling with NDEBUG, we don't have asserts, to res is not used
     // This is just to make the compiler happy even in this case
@@ -128,6 +141,7 @@ class PhysicalRandomGenerator : public RandomGenerator {
     std::cout << result << '\n';
 #endif
     return result;
+#endif
   }
 
   virtual double generate() {
@@ -139,9 +153,11 @@ class PhysicalRandomGenerator : public RandomGenerator {
   }
 
   ~PhysicalRandomGenerator() {
+#if !defined(_WIN32)
     if (fd >= 0) {
       close(fd);
     }
+#endif
   }
 };
 
