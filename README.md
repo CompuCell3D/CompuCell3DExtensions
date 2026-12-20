@@ -77,6 +77,21 @@ This standalone procedure is the native-build baseline. It should be run
 before and after the Windows portability work. The Conda recipe build remains
 the final packaging and matrix-validation step.
 
+### Run the MaBoSS demo smoke tests
+
+The test suite uses the CC3D MaBoSS cell-cycle demo model while exercising the
+native MaBoSS engine directly. Set the demo directory and run it from an
+environment containing the built extension:
+
+```powershell
+$env:CC3D_MABOSS_DEMO_DIR = "D:\src\conda-build-repos\CompuCell3D\CompuCell3D\core\Demos\MaBoSS\MaBoSSCellCycle\Simulation"
+python -m unittest discover -s tests -p "test_*.py" -v
+```
+
+The tests verify that the model loads, the configured initial states are
+visible, a simulation step advances time, and the engine container can add,
+step, and remove an engine cleanly.
+
 ## Conda package build
 
 ```commandline
