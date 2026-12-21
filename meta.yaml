@@ -14,4 +14,4 @@ extra:
 
 requirements:
   run:
-    - cc3dext_maboss
+    - cc3dext-maboss

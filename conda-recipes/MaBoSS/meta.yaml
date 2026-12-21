@@ -2,7 +2,7 @@
 # cd CompuCell3DExtensions/conda-recipes/MaBoSS/
 # conda build -c conda-forge --python=3.7 .
 package:
-  name: cc3dext_maboss
+  name: cc3dext-maboss
   version: 0.3.2
 
 about:
