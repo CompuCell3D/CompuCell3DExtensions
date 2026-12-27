@@ -18,7 +18,7 @@ fi
 mkdir build
 cd build
 
-cmake -G "${CMAKE_GENERATOR}" \ \
+cmake -G "${CMAKE_GENERATOR}" \
       "${CMAKE_CONFIG_ARGS[@]}" \
       "${SRC_DIR}/cc3dext/MaBoSS"
 make -j${CPU_COUNT} VERBOSE=1

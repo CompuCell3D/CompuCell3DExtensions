@@ -4,6 +4,7 @@ set -euo pipefail
 # Keep the release matrix in one obvious place.
 python_versions=(3.12 3.13 3.14 3.15)
 
+
 project_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 recipe_dir="${project_dir}/conda-recipes/MaBoSS"
 

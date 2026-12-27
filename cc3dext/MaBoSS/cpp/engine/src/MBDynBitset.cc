@@ -4,6 +4,7 @@
 #include <vector>
 #include <bitset>
 #if !defined(_WIN32)
+#include <pthread.h>
 #include <unistd.h>
 #include <sys/types.h>
 #endif
